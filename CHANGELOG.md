@@ -1,5 +1,24 @@
 # 📋 Changelog
 
+## [1.5.2]
+### ✨ Adicionado
+- **Estilização de Código Inline (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionadas as chaves `textPreformat.foreground` (`#1ED78E`) e `textPreformat.background` (`#00995D26`), alinhando os blocos de código inline da página da extensão na Marketplace e de visualizações Markdown à paleta esmeralda do tema.
+
+### 🎨 Alterado
+- **Ícones (`ozurac-icons/`):**
+  - Ícones redesenhados: `audio` e `video`.
+
+### 🎨 Melhorias e Correções
+- **Seleção, Busca e Destaques no Editor (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Melhorado o contraste da seleção de texto (`editor.selectionBackground` em `#1f4736` e `editor.inactiveSelectionBackground` translúcido em `#1f473680`).
+  - Calibrados os destaques de ocorrências e *hover* (`selectionHighlightBackground`, `wordHighlightBackground`, `wordHighlightStrongBackground` e `hoverHighlightBackground`) na paleta verde do tema, removendo resquícios do azul padrão do VS Code.
+  - Suavizado o destaque do Localizador (`editor.findMatchBackground` em `#00995d33` e `editor.findMatchBorder` em `#00995d`) e definida `scrollbar.shadow` como transparente (`#00000000`), eliminando a faixa horizontal verde ao rolar arquivos.
+  - Adicionado canal alfa nas cores de fundo de conflitos de *merge* (`merge.*`) para evitar que sobreponham o código subjacente.
+  - Removida a propriedade inválida `commandCenter.inactiveBackground`.
+- **Documentação e Repositório:**
+  - Atualizadas as capturas de tela com títulos no `README.md` (`preview-ozurac.png` e `preview-ozuracsoft.png`) e adicionada a regra `*.vsix` ao `.gitignore`.
+
 ## [1.5.1]
 ### 🎨 Alterado
 - **Ícones (`ozurac-icons/`):**

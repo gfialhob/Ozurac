@@ -14,12 +14,12 @@
 <p align="center"><em>Tema escuro com detalhes em verde</em></p>
 
 <div align="center">
+  <h3>Ozurac</h3>
   <img src="./.github/preview-ozurac.png" alt="Ozurac Preview" width="800">
   <br>
+  <h3>Ozurac Soft</h3>
   <img src="./.github/preview-ozuracsoft.png" alt="Ozurac-Soft Preview" width="800">
 </div>
-
----
 
 ## 🎨 Sobre
 
@@ -27,7 +27,6 @@
 
 Utiliza tons de verde como cor de destaque, mantendo uma interface limpa e consistente para longas sessões de desenvolvimento.
 
----
 
 ## ✨ Características
 
@@ -38,7 +37,6 @@ Utiliza tons de verde como cor de destaque, mantendo uma interface limpa e consi
 - 💻 Cores ANSI do terminal alinhadas à mesma paleta (git, logs e prompts seguem a identidade do tema)
 - 🗂️ File Icon Theme ("Ozurac Icons"), com **177 ícones dedicados** cobrindo **mais de 170 nomes de pastas** (fechadas e abertas) e **mais de 380 extensões e nomes de arquivo** (JS/TS, React, Next.js, Vite, Svelte, Astro, Angular, Vue, Python, Go, PHP, C/C++, C#, Rust, Dart, Kotlin, Lua, Prisma, SQL, Terraform, Docker, CI/CD, Jest, Playwright, Cypress, Storybook, ESLint, Monorepos, JSON, YAML, Markdown, PowerShell, licenças, lock-files e mais)
 
----
 
 ## 📦 Instalação
 
@@ -60,7 +58,6 @@ Ou instale direto pelo link: [Ozurac na VS Code Marketplace](https://marketplace
 **Ativando os ícones de arquivo:**
 `Ctrl+Shift+P` → `Preferences: File Icon Theme` → **Ozurac Icons**
 
----
 
 ## 🤝 Contribuindo
 
@@ -68,12 +65,9 @@ Sugestões, ajustes de contraste ou correções são bem-vindos! Abra uma [issue
 
 Todo PR passa automaticamente pela validação de JSON, integridade referencial dos ícones SVG, sincronia da variante *Soft* e versionamento antes de poder ser mesclado.
 
----
 
 ## 📄 Licença
 
 Distribuído sob a licença **MIT**. Consulte o arquivo `LICENSE` para mais informações.
-
----
 
 <h4 align="center">Feito para desenvolvedores que preferem foco e contraste. 🚀</h4>
