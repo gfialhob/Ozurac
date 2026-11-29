@@ -5,11 +5,12 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,6 +19,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Validar temas e ícones
+        run: npm run validate
 
       - name: Empacotar extensão (.vsix)
         run: |
@@ -29,10 +33,3 @@ jobs:
         with:
           files: ozurac.vsix
           generate_release_notes: true
-
-      # Para publicar direto na Marketplace, crie um Personal Access Token
-      # (https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
-      # e adicione como secret VSCE_PAT no repositório. Depois descomente:
-      #
-      # - name: Publicar na Marketplace
-      #   run: npx @vscode/vsce publish --no-dependencies -p ${{ secrets.VSCE_PAT }}
