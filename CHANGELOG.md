@@ -1,5 +1,27 @@
 # 📋 Changelog
 
+## [1.5.3]
+### ✨ Adicionado
+- **Suporte a Chat e Inline Chat (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada estilização completa para o painel de Chat e o widget flutuante de Inline Chat (`chat.*`, `inlineChat.*`, `inlineChatInput.*` e `inlineChatDiff.*`), integrando balões de requisição, comandos `/` (`slashCommand`), avatares, contadores de linhas adicionadas/removidas e destaques de *diff* à paleta escura e esmeralda do tema.
+- **Botões de Extensões e Barras de Ferramentas (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionadas chaves para ações da página de extensões (`extensionButton.background`, `extensionButton.foreground`, `extensionButton.hoverBackground`, `extensionButton.prominentForeground`, `extensionButton.prominentHoverBackground`, `extensionButton.separator`) e estados de interação para barras de ferramentas (`toolbar.hoverBackground`, `toolbar.activeBackground`).
+
+### 🎨 Melhorias e Correções
+- **Bordas, Popups e Divisórias Estruturais (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionado contorno esmeralda translúcido (`#00995d40`) em modais e widgets flutuantes (`widget.border`, `editorWidget.*`, `editorSuggestWidget.border`, `editorHoverWidget.border`, `menu.border`, `notifications*.border`), campos de entrada (`input.border`, `dropdown.border`, `checkbox.border`), ferramentas de depuração (`debugToolBar.border`, `debugExceptionWidget.border`), cabeçalho de configurações (`settings.headerBorder`), abas (`tab.border`) e divisórias estruturais (`sideBar.border`, `sideBarSectionHeader.border`, `editorGroup.border`, `panel.border`, e `panelSection.border` em `#00995D4D`).
+  - Escurecida a borda inferior da barra de abas (`editorGroupHeader.tabsBorder` em `#080808`) e ajustado o separador de menus (`menu.separatorBackground` em `#003b2440`).
+- **Activity Bar, Abas e Listas (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Uniformizados `activityBar.background` e `activityBar.activeBackground` em `#111111` e ajustado `editorGroupHeader.tabsBackground` para `#0A0A0A`.
+  - Elevado o contraste da seleção ativa em listas (`list.activeSelectionForeground` em `#1ED78E` sobre `#00995d1f`), ajustado `list.inactiveSelectionForeground` para `#00995D` e suavizado `list.hoverBackground` para `#00995d1f`.
+- **Links, Botões e Texto Pré-formatado (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Elevado o contraste de `textLink.foreground` (`#00995D`) e `textLink.activeForeground` (`#1ED78E`), suavizado o brilho de `textPreformat.foreground` (`#1ea570`), adicionada borda sutil em botões (`button.border` e `button.secondaryBorder` em `#00995c1c`) e adaptados os botões secundários (`button.secondary*`) à paleta verde-escura do tema.
+- **Barra de Status (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Uniformizado o fundo sem pasta aberta (`statusBar.noFolderBackground` em `#050505`), escurecidas suas bordas (`#080808`) e adicionados estados de *hover* (`statusBarItem.hoverForeground`, `statusBarItem.remoteHover*`).
+- **Terminal Integrado, Minimapa e Git (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Corrigido o contraste de `terminal.ansiBlack` (`#1e1e1e`), ajustada a luminância entre `terminal.ansiWhite` (`#d4d4d4`) e `terminal.ansiBrightWhite` (`#ffffff`) e alinhada a seleção (`terminal.selectionBackground` em `#1f473699`) ao editor.
+  - Adicionado canal alfa em `minimap.findMatchHighlight` (`#00995d80`) e `minimap.selectionHighlight` (`#00995d4d`), atualizados os marcadores da calha (`minimapGutter.*`) e substituídas as cores padrão de `gitDecoration.*` pela paleta do Ozurac.
+  
 ## [1.5.2]
 ### ✨ Adicionado
 - **Estilização de Código Inline (`Ozurac.json` e `Ozurac-Soft.json`):**
@@ -17,7 +39,7 @@
   - Adicionado canal alfa nas cores de fundo de conflitos de *merge* (`merge.*`) para evitar que sobreponham o código subjacente.
   - Removida a propriedade inválida `commandCenter.inactiveBackground`.
 - **Documentação e Repositório:**
-  - Atualizadas as capturas de tela com títulos no `README.md` (`preview-ozurac.png` e `preview-ozuracsoft.png`) e adicionada a regra `*.vsix` ao `.gitignore`.
+  - Atualizadas as capturas de tela com títulos no `README.md` (`preview-ozurac.png` e `preview-ozuracsoft.png`).
 
 ## [1.5.1]
 ### 🎨 Alterado
@@ -135,4 +157,3 @@
 ## [1.0.0]
 ### 🚀 Lançamento
 - Versão inicial
-```[cite: 23]
