@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./.github/banner.png" alt="Banner" width="200">
+<img src="./icon.png" alt="Banner" width="200">
 
 
 [![VSCODE](https://img.shields.io/badge/v1.75%2B-grey?style=for-the-badge&label=vscode&labelColor=blue)](https://code.visualstudio.com/updates/v1_75 "Visual Studio Code")&nbsp;

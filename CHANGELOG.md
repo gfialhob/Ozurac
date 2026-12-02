@@ -1,5 +1,45 @@
 # 📋 Changelog
 
+## [1.5.4]
+### ✨ Adicionado
+- **Identidade Visual:**
+  - Ícone oficial do tema Ozurac redesenhado.
+- **Destaque Semântico Completo (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Expandido `semanticTokenColors` de 3 para 17 regras (`interface`, `typeParameter`, `namespace`, `struct`, `variable.readonly`, `property.readonly`, `parameter`, `macro`, `decorator`, `event`, `function.defaultLibrary`, `method.defaultLibrary`, `label` e `*.deprecated`), sincronizando o texto do editor com os ícones do *IntelliSense*.
+- **Grafo Git, Multi-File Diff e Jupyter Notebooks (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada estilização completa para o grafo de histórico do Controle de Versão (`scmGraph.foreground1`–`5`, `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `scmGraph.historyItemBaseRefColor` e estados de *hover*).
+  - Adicionado suporte dedicado ao editor de comparação de múltiplos arquivos (`multiDiffEditor.headerBackground`, `multiDiffEditor.background` e `multiDiffEditor.border`).
+  - Adicionada configuração completa para Jupyter Notebooks (`notebook.*`, `notebookScrollbarSlider.*`, `notebookStatus*Icon.foreground` e `notebookEditorOverviewRuler.runningCellForeground`).
+- **Ícones de Símbolos no Editor e Terminal (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionadas todas as 33 chaves de `symbolIcon.*` (`array`, `boolean`, `class`, `color`, `constant`, `constructor`, `enumerator`, `enumeratorMember`, `event`, `field`, `file`, `folder`, `function`, `interface`, `key`, `keyword`, `method`, `module`, `namespace`, `null`, `number`, `object`, `operator`, `package`, `property`, `reference`, `snippet`, `string`, `struct`, `text`, `typeParameter`, `unit` e `variable`).
+  - Adicionadas todas as 18 chaves de `terminalSymbolIcon.*` (`alias`, `argument`, `branch`, `commit`, `file`, `flag`, `folder`, `inlineSuggestion`, `method`, `option`, `optionValue`, `pullRequest`, `pullRequestDone`, `remote`, `stash`, `symbolicLinkFile`, `symbolicLinkFolder` e `tag`) para o autocompletar e integração de *shell* do terminal.
+- **Recursos Avançados do Terminal Integrado (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionados estados de seleção inativa, busca, *hover*, arraste, borda de aba ativa e dica inicial (`terminal.inactiveSelectionBackground`, `terminal.findMatch*`, `terminal.findMatchHighlight*`, `terminal.hoverHighlightBackground`, `terminal.dropBackground`, `terminal.tab.activeBorder` e `terminal.initialHintForeground`).
+  - Adicionadas decorações e guia de execução de comandos (`terminalCommandDecoration.*` e `terminalCommandGuide.foreground`), marcadores da régua lateral (`terminalOverviewRuler.*`) e rolagem fixa (`terminalStickyScroll.*` e `terminalStickyScrollHover.background`).
+- **Estados Avançados do Editor (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionadas chaves para destaques de ocorrências (`editor.wordHighlightBorder`, `editor.wordHighlightStrongBorder`, `editor.wordHighlightTextBackground/Border`), salto para definição (`editor.symbolHighlightBackground/Border`), edição vinculada de tags (`editor.linkedEditingBackground`), navegação de *snippets* (`editor.snippetTabstopHighlight*`, `editor.snippetFinalTabstopHighlight*`), depuração *inline* (`editor.inlineValuesBackground/Foreground`, `editor.stackFrameHighlightBackground`, `editor.focusedStackFrameHighlightBackground`), indicadores auxiliares (`editor.placeholder.foreground`, `editor.compositionBorder`, `editor.foldPlaceholderForeground`), destaque de texto encontrado (`editor.findMatchHighlightForeground`) e numeração de linha final (`editorLineNumber.dimmedForeground`).
+- **Ícones de Depuração e Testes (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada configuração completa para `debugIcon.*` (breakpoints ativos, desabilitados, não verificados, *stackframes* e controles de execução/passo) e `testing.icon*` (aprovado, falho, erro, na fila e ignorado).
+- **Banners, Atalhos de Teclado, Alertas Markdown e Interação (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada estilização para divisórias redimensionáveis (`sash.hoverBorder`), pílulas de atalhos de teclado (`keybindingLabel.*`), alertas no preview Markdown (`markdownAlert.note/tip/important/warning/caution.*`) e faixas globais/Modo Restrito (`banner.background`, `banner.foreground`, `banner.iconForeground`).
+- **Barra de Status, Configurações, Inputs e Navegação (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionados estados completos da barra de status (`statusBar.focusBorder`, `statusBarItem.focusBorder`, `compactHoverBackground`, `prominent*`, `error*`, `warning*` e `offline*`).
+  - Expandida a estilização de `settings.*` (`modifiedItemIndicator`, `sashBorder`, `rowHoverBackground`, `focusedRowBorder`, `dropdown*`, `dropdownListBorder`, `checkbox*`, `textInput*` e `numberInput*`).
+  - Adicionados balões de validação de entrada (`inputValidation.*`), *hover* de opções (`inputOption.hoverBackground`), ícones do painel *Problemas* (`problems*Icon.foreground`), controles do minimapa (`minimapSlider.*`), seletor de *breadcrumbs* (`breadcrumbPicker.background`), bordas complementares (`surface.border`, `separator.border`, `sideBarStickyScroll.border`, `window.activeBorder/inactiveBorder`, `extensionButton.border`) e estados de grupos/abas (`editorGroup.drop*`, `editorGroupHeader.noTabsBackground`, `sideBarTitle.background`, `sideBarActivityBarTop.border`).
+
+### 🎨 Melhorias e Correções
+- **Organização Estrutural e Bordas do Workbench (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Reordenadas todas as chaves de `colors` por grupos funcionais da interface e removidas as chaves inválidas (`editor.border` e `editor.selectionForeground`).
+  - Definido `"surface.border": "#181818"` para suavizar as divisórias estruturais do *grid* e removidas as propriedades redundantes de borda sobrescritas (`titleBar.border`, `activityBar.border`, `sideBar.border`, `editorGroupHeader.tabsBorder`, `panel.border` e `panelSection.border`).
+- **Unificação da Paleta de Diagnóstico, Terminal e Sintaxe (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Suavizado o texto padrão do terminal para `#d4d4d4`, alinhada a seleção ativa para `#00995d80`, elevado o contraste de `terminal.ansiBrightBlack` (`#797979`) e harmonizado `terminal.ansiBrightGreen` (`#1ED78E`).
+  - Padronizados os indicadores de erro (`#ff7b86`), aviso (`#e5c07b`) e informação (`#61afef`) no editor (`editorError/Warning/Info`), calha (`editorGutter.*`), régua de marcadores (`editorMarkerNavigation*`), minimapa (`minimap.*Highlight`), notificações e colchetes inesperados.
+  - Alinhados os escopos de `tokenColors` (código inválido, *diffs*, expressões regulares e tokens de *log*) à mesma tríade diagnóstica e suavizado o branco puro para `#d4d4d4` em blocos embutidos, expressões de *template string* e *imports* Java.
+- **Superfícies de Interação, Menus, Barra Lateral, Editor e Painéis (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Padronizados os estados de *hover*/seleção em `#00995d26` para `menubar.selectionBackground` e `menu.selectionBackground`, escurecido `menu.background` (`#0a0a0a`), adicionada borda de seleção (`menu.selectionBorder` em `#00995D40`) e ajustadas as bordas de `commandCenter.*` e `pickerGroup.border`.
+  - Harmonizados `editor.selectionHighlightBackground` e `editor.findMatchHighlightBackground` (`#00995D26`), suavizado `editor.foldBackground` (`#00995d1f`), ajustado `checkbox.background` para `#00995D15` (melhor integração na variante *Ozurac Soft*), escurecidos `editorWidget.background` (`#000705`), `input.background` e `dropdown.background` (`#0A0A0A`) e uniformizados `button.secondary*`.
+  - Atualizada a progressão de `scrollbarSlider.*` (`#ffffff1a` / `#00995d55` / `#00995d88`), ajustados `statusBar.debuggingBackground` (`#20160a`), `settings.focusedRowBackground` (`#00995d40`) e substituídos os destaques laranja/azul do `peekView` e `merge.incoming*` por tons harmônicos da paleta Ozurac.
+  
 ## [1.5.3]
 ### ✨ Adicionado
 - **Suporte a Chat e Inline Chat (`Ozurac.json` e `Ozurac-Soft.json`):**
