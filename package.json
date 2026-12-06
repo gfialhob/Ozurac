@@ -1,9 +1,9 @@
 {
   "name": "ozurac",
   "displayName": "Ozurac",
-  "description": "Tema escuro de VSCode com detalhes verde-escuro, para desenvolvedores que preferem foco e contraste.",
+  "description": "Um tema projetado com foco em contraste equilibrado, legibilidade e conforto visual.",
   "publisher": "gb-bittencourt",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "engines": {
     "vscode": "^1.75.0"
   },

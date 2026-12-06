@@ -1,25 +1,19 @@
 <div align="center">
 
-<img src="./icon.png" alt="Banner" width="200">
-
+  ![PREVIEW](./.github/Preview.png)
+  <strong>Preview:</strong> 
+  <a href="./.github/preview-ozurac.png" target="_blank">Ozurac</a> | 
+  <a href="./.github/preview-ozuracsoft.png" target="_blank">Ozurac Soft</a>
+<br><br>
 
 [![VSCODE](https://img.shields.io/badge/v1.75%2B-grey?style=for-the-badge&label=vscode&labelColor=blue)](https://code.visualstudio.com/updates/v1_75 "Visual Studio Code")&nbsp;
 [![License](https://img.shields.io/badge/licen%C3%A7a-gray?style=for-the-badge&label=mit&labelColor=green)](https://raw.githubusercontent.com/gfialhob/Ozurac/refs/heads/main/LICENSE "Licença")&nbsp;
 [![Github](https://img.shields.io/badge/reposit%C3%B3rio-gray?style=for-the-badge&logo=github&labelColor=010409)](https://github.com/gfialhob/Ozurac "Repositório")
 
 [![CI](https://github.com/gfialhob/Ozurac/actions/workflows/validate.yml/badge.svg)](https://github.com/gfialhob/Ozurac/actions/workflows/validate.yml)
-
 </div>
 
-<p align="center"><em>Tema escuro com detalhes em verde</em></p>
 
-<div align="center">
-  <h3>Ozurac</h3>
-  <img src="./.github/preview-ozurac.png" alt="Ozurac Preview" width="800">
-  <br>
-  <h3>Ozurac Soft</h3>
-  <img src="./.github/preview-ozuracsoft.png" alt="Ozurac-Soft Preview" width="800">
-</div>
 
 ## 🎨 Sobre
 

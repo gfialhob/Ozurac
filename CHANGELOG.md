@@ -1,7 +1,35 @@
 # 📋 Changelog
 
+## [1.5.5]
+### ✨ Adicionados
+- **Interface Moderna e Superfícies Flutuantes (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionado suporte completo ao layout moderno de cartões flutuantes e moldura externa (`modernUI.shellBackground`, `modernUI.inactiveShellBackground`, `surface.background`, `surface.foreground`, `surface.border`, `modernPanel.border` e `modernSash.gripForeground`).
+  - Adicionada estilização dedicada para abas modernas de painéis e editores (`modernTab.*` e `modernEditorTab.*`), incluindo fundos opacos para ações de guia (`activeActionBackground`, `hoverActionBackground`, `activeHoverActionBackground` e `selectedActionBackground`).
+  - Adicionada estilização para a barra de atividades moderna (`modernActivityBar.background`, `modernActivityBar.inactiveBackground`, `modernActivityBar.border` e `modernActivityBarItem.*`).
+- **Estados de Abas Desfocadas (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionadas as 6 chaves para grupos de editores em segundo plano (`tab.unfocusedHoverBackground`, `tab.unfocusedHoverForeground`, `tab.unfocusedActiveBackground`, `tab.unfocusedInactiveBackground`, `tab.unfocusedActiveForeground` e `tab.unfocusedInactiveForeground`).
+- **Console de Depuração (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionado suporte completo ao Console de Depuração (`debugConsole.infoForeground`, `debugConsole.warningForeground`, `debugConsole.errorForeground`, `debugConsole.sourceForeground` e `debugConsoleInputIcon.foreground`).
+- **Aba Bem-vindo e Guias Interativos (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada estilização completa da página inicial e guias interativos (`welcomePage.background`, `welcomePage.tileBackground`, `welcomePage.tileHoverBackground`, `welcomePage.tileBorder`, `welcomePage.progress.*` e `walkthrough.stepTitle.foreground`).
+- **Gráficos Nativos, Perfis, Git e Menus (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada paleta dedicada para gráficos nativos, notebooks e cobertura de testes (`charts.foreground`, `charts.lines`, `charts.red`, `charts.blue`, `charts.yellow`, `charts.orange`, `charts.green` e `charts.purple`).
+  - Adicionados emblemas e divisor de perfis (`profileBadge.background`, `profileBadge.foreground` e `profiles.sashBorder`), cor dedicada para arquivos renomeados no Git (`gitDecoration.renamedResourceForeground`) e fundo explícito para listas suspensas (`dropdown.listBackground`).
+
+### 🔄 Alterações
+- Expansão da cobertura de interface de 549 para **607 chaves** auditadas nas variantes Ozurac e Ozurac-Soft.
+- Atualização das capturas de prévia (*preview*) no `README.md` e no VS Code Marketplace para refletir a versão 1.5.5.
+
+### 🚀 Melhorias e Correções
+- **Hierarquia de Superfícies, Central de Comandos e Bordas (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Elevados `panel.background`, `terminal.background`, `input.background` e `editorSuggestWidget.background` para `#101010`, alinhando o plano base dos painéis inferiores, campos de entrada e autocompletar ao editor, e ajustado `editorWidget.background` para `#0C0C0C`.
+  - Refinado o destaque da Central de Comandos (`commandCenter.background` em `#101010`, `commandCenter.activeBackground` em `#161616` e `commandCenter.activeBorder` em `#00995d66`) e das pílulas de atalhos (`keybindingLabel.background` em `#101010` e `keybindingLabel.bottomBorder` em `#00995D`).
+  - Uniformizadas as bordas estruturais e divisórias internas em `#181818` (`commandCenter.inactiveBorder`, `activityBar.activeBorder`, `separator.border`, `sideBarStickyScroll.border`, `window.activeBorder`, `sideBarActivityBarTop.border`, `editorGroup.dropIntoPromptBackground`, `editorStickyScroll.border`, `diffEditor.border`, `terminalStickyScroll.border`, `notebook.cellBorderColor` e `notebook.outputContainerBorderColor`), suavizada `input.border` (`#00995d26`) e alinhado `titleBar.inactiveBackground` em `#050505`.
+  - Refinados o widget de sugestões (`editorSuggestWidget.border` em `#00995D26` e `editorSuggestWidget.selectedBackground` em `#00995d26`), o destaque de *hover* em abas (`tab.hoverBackground` em `#0f291f`), a seleção em listas rápidas (`quickInputList.focusBackground` e `quickInputList.focusForeground`), a guia de indentação ativa (`editorIndentGuide.activeBackground1` em `#005a37`) e a borda de correspondência de colchetes (`editorBracketMatch.border` em `#00995D26`), além de definida opacidade sólida em `walkThrough.embeddedEditorBackground` (`#0a0a0a`) e ajustada a legibilidade em `activityBar.foreground`, `sideBar.foreground`, `tab.inactiveForeground` e `list.inactiveSelectionForeground`.
+
+
 ## [1.5.4]
-### ✨ Adicionado
+### ✨ Adicionados
 - **Identidade Visual:**
   - Ícone oficial do tema Ozurac redesenhado.
 - **Destaque Semântico Completo (`Ozurac.json` e `Ozurac-Soft.json`):**
@@ -27,7 +55,7 @@
   - Expandida a estilização de `settings.*` (`modifiedItemIndicator`, `sashBorder`, `rowHoverBackground`, `focusedRowBorder`, `dropdown*`, `dropdownListBorder`, `checkbox*`, `textInput*` e `numberInput*`).
   - Adicionados balões de validação de entrada (`inputValidation.*`), *hover* de opções (`inputOption.hoverBackground`), ícones do painel *Problemas* (`problems*Icon.foreground`), controles do minimapa (`minimapSlider.*`), seletor de *breadcrumbs* (`breadcrumbPicker.background`), bordas complementares (`surface.border`, `separator.border`, `sideBarStickyScroll.border`, `window.activeBorder/inactiveBorder`, `extensionButton.border`) e estados de grupos/abas (`editorGroup.drop*`, `editorGroupHeader.noTabsBackground`, `sideBarTitle.background`, `sideBarActivityBarTop.border`).
 
-### 🎨 Melhorias e Correções
+### 🚀 Melhorias e Correções
 - **Organização Estrutural e Bordas do Workbench (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Reordenadas todas as chaves de `colors` por grupos funcionais da interface e removidas as chaves inválidas (`editor.border` e `editor.selectionForeground`).
   - Definido `"surface.border": "#181818"` para suavizar as divisórias estruturais do *grid* e removidas as propriedades redundantes de borda sobrescritas (`titleBar.border`, `activityBar.border`, `sideBar.border`, `editorGroupHeader.tabsBorder`, `panel.border` e `panelSection.border`).
@@ -40,14 +68,15 @@
   - Harmonizados `editor.selectionHighlightBackground` e `editor.findMatchHighlightBackground` (`#00995D26`), suavizado `editor.foldBackground` (`#00995d1f`), ajustado `checkbox.background` para `#00995D15` (melhor integração na variante *Ozurac Soft*), escurecidos `editorWidget.background` (`#000705`), `input.background` e `dropdown.background` (`#0A0A0A`) e uniformizados `button.secondary*`.
   - Atualizada a progressão de `scrollbarSlider.*` (`#ffffff1a` / `#00995d55` / `#00995d88`), ajustados `statusBar.debuggingBackground` (`#20160a`), `settings.focusedRowBackground` (`#00995d40`) e substituídos os destaques laranja/azul do `peekView` e `merge.incoming*` por tons harmônicos da paleta Ozurac.
   
+
 ## [1.5.3]
-### ✨ Adicionado
+### ✨ Adicionados
 - **Suporte a Chat e Inline Chat (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Adicionada estilização completa para o painel de Chat e o widget flutuante de Inline Chat (`chat.*`, `inlineChat.*`, `inlineChatInput.*` e `inlineChatDiff.*`), integrando balões de requisição, comandos `/` (`slashCommand`), avatares, contadores de linhas adicionadas/removidas e destaques de *diff* à paleta escura e esmeralda do tema.
 - **Botões de Extensões e Barras de Ferramentas (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Adicionadas chaves para ações da página de extensões (`extensionButton.background`, `extensionButton.foreground`, `extensionButton.hoverBackground`, `extensionButton.prominentForeground`, `extensionButton.prominentHoverBackground`, `extensionButton.separator`) e estados de interação para barras de ferramentas (`toolbar.hoverBackground`, `toolbar.activeBackground`).
 
-### 🎨 Melhorias e Correções
+### 🚀 Melhorias e Correções
 - **Bordas, Popups e Divisórias Estruturais (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Adicionado contorno esmeralda translúcido (`#00995d40`) em modais e widgets flutuantes (`widget.border`, `editorWidget.*`, `editorSuggestWidget.border`, `editorHoverWidget.border`, `menu.border`, `notifications*.border`), campos de entrada (`input.border`, `dropdown.border`, `checkbox.border`), ferramentas de depuração (`debugToolBar.border`, `debugExceptionWidget.border`), cabeçalho de configurações (`settings.headerBorder`), abas (`tab.border`) e divisórias estruturais (`sideBar.border`, `sideBarSectionHeader.border`, `editorGroup.border`, `panel.border`, e `panelSection.border` em `#00995D4D`).
   - Escurecida a borda inferior da barra de abas (`editorGroupHeader.tabsBorder` em `#080808`) e ajustado o separador de menus (`menu.separatorBackground` em `#003b2440`).
@@ -62,16 +91,17 @@
   - Corrigido o contraste de `terminal.ansiBlack` (`#1e1e1e`), ajustada a luminância entre `terminal.ansiWhite` (`#d4d4d4`) e `terminal.ansiBrightWhite` (`#ffffff`) e alinhada a seleção (`terminal.selectionBackground` em `#1f473699`) ao editor.
   - Adicionado canal alfa em `minimap.findMatchHighlight` (`#00995d80`) e `minimap.selectionHighlight` (`#00995d4d`), atualizados os marcadores da calha (`minimapGutter.*`) e substituídas as cores padrão de `gitDecoration.*` pela paleta do Ozurac.
   
+
 ## [1.5.2]
-### ✨ Adicionado
+### ✨ Adicionados
 - **Estilização de Código Inline (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Adicionadas as chaves `textPreformat.foreground` (`#1ED78E`) e `textPreformat.background` (`#00995D26`), alinhando os blocos de código inline da página da extensão na Marketplace e de visualizações Markdown à paleta esmeralda do tema.
 
-### 🎨 Alterado
+### 🔄 Alteração
 - **Ícones (`ozurac-icons/`):**
   - Ícones redesenhados: `audio` e `video`.
 
-### 🎨 Melhorias e Correções
+### 🚀 Melhorias e Correções
 - **Seleção, Busca e Destaques no Editor (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Melhorado o contraste da seleção de texto (`editor.selectionBackground` em `#1f4736` e `editor.inactiveSelectionBackground` translúcido em `#1f473680`).
   - Calibrados os destaques de ocorrências e *hover* (`selectionHighlightBackground`, `wordHighlightBackground`, `wordHighlightStrongBackground` e `hoverHighlightBackground`) na paleta verde do tema, removendo resquícios do azul padrão do VS Code.
@@ -81,12 +111,13 @@
 - **Documentação e Repositório:**
   - Atualizadas as capturas de tela com títulos no `README.md` (`preview-ozurac.png` e `preview-ozuracsoft.png`).
 
+
 ## [1.5.1]
-### 🎨 Alterado
+### 🔄 Alterações
 - **Ícones (`ozurac-icons/`):**
   - Ícones redesenhados: `folder-api`, `folder-api-open`, `folder-assets`, `folder-assets-open` e `image`.
 
-### 🎨 Melhorias e Correções
+### 🚀 Melhorias e Correções
 - **Hierarquia de Superfícies e Bordas (`Ozurac.json` e `Ozurac-Soft.json`):**
   - Ajustada a profundidade visual entre os painéis: Barra de Título e Status em `#050505`, Explorador e Terminal em `#0a0a0a`, Activity Bar e menus em `#0c0c0c` e Editor em `#101010`.
   - Suavizadas as bordas divisórias da interface (`#0b0b0b` a `#181818`), corrigida a sintaxe de `titleBar.border` e removida a linha vertical da *Overview Ruler*.
@@ -95,8 +126,9 @@
   - Ajustados os ícones ativos da Activity Bar (`#006b40` com borda `#00995d`), os links da UI e do editor (`#006B40` / `#00995D` / `#00D883`) e o cursor do terminal (`#00D481`).
   - Atualizadas as guias de indentação (`editorIndentGuide.background1` / `activeBackground1`), destaques de colchetes, resultados de busca e cores translúcidas do *Diff Editor*.
   
+  
 ## [1.5.0]
-### ✨ Adicionado
+### ✨ Adicionados
 - **Variante de Tema (`Ozurac Soft`):**
   - Adicionado o tema **Ozurac Soft** (`themes/Ozurac-Soft.json`), substituindo o preto absoluto por superfícies em grafite-esverdeado profundo para reduzir fadiga visual e *halation* em ambientes iluminados, mantendo 100% da paleta de sintaxe do tema principal.
 - **Novas Pastas Temáticas (`ozurac-icons/`):**
@@ -106,28 +138,30 @@
 - **Automação e Auditoria (`scripts/` e CI):**
   - Adicionados os scripts `scripts/validate-icons.js` (`npm run validate`) e `scripts/build-soft-theme.js` (`npm run build:soft`), integrados ao GitHub Actions para validar integridade referencial de SVGs, detectar arquivos órfãos, conferir simetria entre pastas abertas/fechadas e verificar sincronia de versão.
 
-### 🎨 Alterado
+### 🔄 Alterações
 - **Ícones (`ozurac-icons/`):**
   - Ícones redesenhados: `dll`, `file`, `font`, `pdf`, `template`, `txt`, `xml`, `yaml` e `zip`.
 
 ### 📝 Documentação e Marketplace
 - Atualizada a contagem total para **177 ícones dedicados** no `README.md` e adicionada a keyword `Soft Dark` no `package.json`.
 
+
 ## [1.4.0]
-### ✨ Adicionado
+### ✨ Adicionados
 - **Pastas Temáticas (`ozurac-icons/`):**
   - Adicionados **40 pares de pastas temáticas** (estados fechado e aberto), cobrindo **mais de 160 nomes de diretórios**: `src`, `components`, `assets`, `test`, `docs`, `config`, `.github`, `api`, `utils`, `types`, `hooks`, `pages`, `theme`, `i18n`, `database`, `secure`, `scripts`, `infra`, `packages`, `svg`, `.vscode`, `.git`, `controller`, `upload`, `update`, `routes`, `windows`, `linux`, `font`, `app`, `video`, `audio`, `admin`, `dist`, `public`, `services`, `android`, `ios`, `docker` e `logs`.
 - **Novos Ícones de Linguagens e Ferramentas:**
   - Adicionados **15 novos ícones**: `c`, `controller`, `cpp`, `csharp`, `dart`, `database`, `eslint`, `jest`, `kotlin`, `lua`, `nextjs`, `prisma`, `rust`, `tsconfig` e `vite`.
 
-### 🎨 Alterado
+### 🔄 Alterações
 - **Ícones Base de Pasta (`folder`, `folder-open`, `folder-root`, `folder-root-open`):**
   - Geometria e preenchimento unificados com o novo padrão visual das pastas temáticas.
 - **Documentação e Marketplace:**
   - Atualizada a contagem total para **164 ícones dedicados** no `README.md` e adicionada a keyword `Folder Icons` no `package.json`.
 
+
 ## [1.3.2]
-### 🎨 Melhorias e Correções
+### 🚀 Melhorias e Correções
 - **Tema de Cores (`Ozurac.json`):**
   - Corrigida a cor quase invisível (`#000080`) do escopo `header` e removido o sublinhado excessivo em `entity.name.type`.
   - Unificada a cor de `enumMember` (`#56b6c2`) entre destaque semântico e TextMate, evitando troca de cor ao carregar o Language Server.
@@ -140,28 +174,34 @@
   - Expandidas as `keywords` no `package.json`, atualizada a contagem de ícones no `README.md` e padronizada a formatação do `CHANGELOG.md`.
 
 ## [1.3.1]
-### 🎨 Alterado
+### 🔄 Alterações
 - Ícones redesenhados: `certificate`, `license`.
 - Cores de sintaxe revisadas (variáveis, propriedades, keywords, números, classes, constantes, funções, métodos, strings, operadores, funções especiais e comentários), seguindo a identidade verde do tema e reaproveitando os acentos já usados nos pares de colchetes (amarelo, ciano, laranja).
 - Paleta ANSI do terminal atualizada (vermelho, amarelo, azul, ciano, magenta), harmonizando com o restante do tema.
 - Cada regra de `tokenColors` agora tem um campo `name` descritivo, facilitando a manutenção do arquivo.
 
+
 ## [1.3.0]
-### ✨ Adicionado
+### ✨ Adicionados
 - Novos ícones: 3D, Android, Chrome, Disc, Django, Docker, Draw.io, EditorConfig, .env, EPUB, EXE, Figma, Font, Go, GraphQL, PHP, Prettier, TOML, Vue, WebAssembly e Template.
 - Ícones de pasta raiz (`folder-root` e `folder-root-open`), restaurando a distinção visual da pasta raiz do workspace.
-### 🎨 Alterado
+
+### 🔄 Alterações
 - Ícones redesenhados: `dll`, `folder-open`, `folder`, `illustrator`, `json`, `key`, `license`, `nodejs`, `photoshop`, `powerpoint`, `python`, `react`, `svg`, `tailwindcss`, `txt`, `typescript`, `xml`, `yaml`.
 
+
 ## [1.2.0]
-### ✨ Adicionado
+### ✨ Adicionados
 - Novos ícones de extensão: Angular, Áudio, Console (scripts de shell/terminal), DLL, E-mail, Illustrator, npm, Photoshop, React, URL, Vídeo e ZIP (+ formatos de compactação relacionados).
-### 🎨 Alterado
+
+### 🔄 Alterações
 - Ícones redesenhados: `certificate`, `changelog`, `excel`, `file`, `image`, `key`, `lock`, `markdown`, `pdf`, `powerpoint`, `powershell`, `readme`, `settings`, `txt`, `word`, `xml`, `yaml`.
 
+
 ## [1.1.1]
-### 🎨 Alterado
+### 🔄 Alteração
 - Novo ícone da extensão (prompt de terminal `$_` em verde), substituindo o anterior.
+
 
 ## [1.1.0]
 ### ✨ Adicionado
@@ -169,31 +209,36 @@
 - Cores ANSI do terminal alinhadas à paleta do tema (antes usavam o padrão default do VS Code).
 
 ## [1.0.4]
-### 🎨 Melhorias
+### 🚀 Melhorias
 - Corrigida cor órfã (marrom) do `listFilterWidget.background`, que destoava da paleta preto+verde.
 - Adicionadas cores de bracket pair colorization alinhadas ao tema (antes usava azul/laranja/roxo padrão do VS Code).
 - Status bar em modo debug agora tem cor distinta, restaurando o aviso visual de "depuração ativa".
 - `terminal.background` definido explicitamente.
-### 📦 Alterado
+
+### 🔄 Alteração
 - Versão mínima do VS Code reduzida de `^1.103.0` para `^1.75.0`, ampliando a compatibilidade.
 
+
 ## [1.0.3]
-### 🎨 Melhorias
+### 🚀 Melhorias
 - Ajustado e refinado o uso da cor verde para melhor destaque visual e consistência na interface.
 
+
 ## [1.0.2]
-### 🎨 Alterações
+### 🔄 Alterações
 - Adaptação da paleta de cores.
 - Melhoria no contraste e destaque visual dos elementos principais.
 
+
 ## [1.0.1]
-### ✨ Adicionado
+### ✨ Adicionados
 - Inclusão da licença MIT.
 - Criação do repositório oficial do projeto.
 - Adição de badges informativos no README.
-### 🎨 Alterado
+### 🔄 Alteração
 - Atualização da paleta de cores.
 
+
 ## [1.0.0]
-### 🚀 Lançamento
+### 🎉 Lançamento
 - Versão inicial
