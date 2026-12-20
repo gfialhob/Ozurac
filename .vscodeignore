@@ -8,3 +8,5 @@ node_modules/**
 *.vsix
 vsc-extension-quickstart.md
 **/.DS_Store
+!package.nls.json
+!package.nls.pt-br.json

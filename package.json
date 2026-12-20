@@ -1,9 +1,9 @@
 {
   "name": "ozurac",
   "displayName": "Ozurac",
-  "description": "Um tema projetado com foco em contraste equilibrado, legibilidade e conforto visual.",
+  "description": "%extension.description%",
   "publisher": "gb-bittencourt",
-  "version": "1.5.5",
+  "version": "1.6.0",
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -12,27 +12,20 @@
   ],
   "keywords": [
     "Ozurac",
-    "Theme",
-    "Themes",
-    "Dark",
     "Dark Theme",
     "Soft Dark",
     "Color Theme",
-    "Minimal",
     "Minimalist",
-    "Green",
     "Emerald",
-    "Black",
+    "Green",
     "OLED",
-    "High Contrast",
+    "Black",
     "Focus",
-    "Icon Theme",
-    "File Icon Theme",
+    "Low Contrast",
+    "Semantic Highlighting",
     "File Icons",
     "Folder Icons",
-    "Icons",
-    "VSCode Theme",
-    "Coding"
+    "Icon Theme"
   ],
   "icon": "icon.png",
   "scripts": {
@@ -65,7 +58,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gfialhob/Ozurac"
+    "url": "https://github.com/gfialhob/Ozurac.git"
   },
   "bugs": {
     "url": "https://github.com/gfialhob/Ozurac/issues"

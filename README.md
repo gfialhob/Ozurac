@@ -1,67 +1,69 @@
 <div align="center">
 
-  ![PREVIEW](./.github/Preview.png)
-  <strong>Preview:</strong> 
-  <a href="./.github/preview-ozurac.png" target="_blank">Ozurac</a> | 
-  <a href="./.github/preview-ozuracsoft.png" target="_blank">Ozurac Soft</a>
+![PREVIEW](https://raw.githubusercontent.com/gfialhob/Ozurac/main/.github/Preview.png)
+
+<strong>Preview:</strong>
+<a href="https://raw.githubusercontent.com/gfialhob/Ozurac/main/.github/preview-ozurac.png">Ozurac</a> |
+<a href="https://raw.githubusercontent.com/gfialhob/Ozurac/main/.github/preview-ozuracsoft.png" target="_blank">Ozurac Soft</a>
 <br><br>
 
-[![VSCODE](https://img.shields.io/badge/v1.75%2B-grey?style=for-the-badge&label=vscode&labelColor=blue)](https://code.visualstudio.com/updates/v1_75 "Visual Studio Code")&nbsp;
-[![License](https://img.shields.io/badge/licen%C3%A7a-gray?style=for-the-badge&label=mit&labelColor=green)](https://raw.githubusercontent.com/gfialhob/Ozurac/refs/heads/main/LICENSE "Licença")&nbsp;
-[![Github](https://img.shields.io/badge/reposit%C3%B3rio-gray?style=for-the-badge&logo=github&labelColor=010409)](https://github.com/gfialhob/Ozurac "Repositório")
+[![VS Code](https://img.shields.io/badge/v1.75%2B-161B22?style=for-the-badge&label=vs%20code&labelColor=00995D)](https://code.visualstudio.com/updates/v1_75 "Visual Studio Code Compatibility")&nbsp;
+[![License](https://img.shields.io/badge/MIT-161B22?style=for-the-badge&label=license&labelColor=00995D)](https://raw.githubusercontent.com/gfialhob/Ozurac/refs/heads/main/LICENSE "MIT License")&nbsp;
+[![Repository](https://img.shields.io/badge/Ozurac-161B22?style=for-the-badge&labelColor=00995D&logo=github&logoColor=white)](https://github.com/gfialhob/Ozurac "GitHub Repository")
 
-[![CI](https://github.com/gfialhob/Ozurac/actions/workflows/validate.yml/badge.svg)](https://github.com/gfialhob/Ozurac/actions/workflows/validate.yml)
+[![Version](https://img.shields.io/github/package-json/v/gfialhob/Ozurac?style=for-the-badge&label=version&labelColor=00995D&color=161B22)](https://marketplace.visualstudio.com/items?itemName=gb-bittencourt.ozurac "Version on VS Code Marketplace")&nbsp;
+[![CI](https://img.shields.io/github/actions/workflow/status/gfialhob/Ozurac/validate.yml?branch=main&style=for-the-badge&label=ci&labelColor=161B22&logo=githubactions&logoColor=white)](https://github.com/gfialhob/Ozurac/actions/workflows/validate.yml "CI Workflow Status")
+
+<br>
+
+**English** | [Português (BR)](https://github.com/gfialhob/Ozurac/blob/main/README.pt-br.md)
+
 </div>
 
+## 🎨 About
 
+**OZURAC** is a dark theme for Visual Studio Code designed for balanced contrast, readability, and visual comfort.
 
-## 🎨 Sobre
+It uses emerald green tones as its primary accent, keeping a clean and consistent interface for long development sessions.
 
-**OZURAC** é um tema escuro para Visual Studio Code, projetado com foco em contraste equilibrado, legibilidade e conforto visual.
+## ✨ Features
 
-Utiliza tons de verde como cor de destaque, mantendo uma interface limpa e consistente para longas sessões de desenvolvimento.
+- 🌑 Two theme variants: **Ozurac** (deep OLED-friendly black) and **Ozurac Soft** (soft greenish-graphite to reduce eye strain in bright environments)
+- 💬 Discreet **greenish-gray** comments and docstrings paired with full semantic highlighting
+- 👁️ Optimized contrast and comprehensive workbench coverage (Jupyter Notebooks, Git Graph, test coverage, inline code reviews, and sticky scroll)
+- 💻 Terminal ANSI colors aligned with the same palette (git, logs, and prompts follow the theme's visual identity)
+- 🗂️ File Icon Theme (**Ozurac Icons**), featuring **216 dedicated icons** covering **207 folder names** (closed and open states) and **1,149 file extensions and exact filenames** (languages, web/mobile frameworks, runtimes, ORMs, authentication/security, infrastructure/containers, testing, linters, monorepos, and AI agent files)
 
+## 📦 Installation
 
-## ✨ Características
+**Via VS Code Marketplace:**
 
-- 🌑 Duas variantes de tema: **Ozurac** (preto profundo ideal para OLED) e **Ozurac Soft** (grafite-esverdeado suave para reduzir fadiga visual em ambientes claros)
-- 💬 Comentários em **cinza esverdeado** discreto
-- 👁️ Contraste otimizado para melhor legibilidade
-- 🧩 Interface minimalista e consistente
-- 💻 Cores ANSI do terminal alinhadas à mesma paleta (git, logs e prompts seguem a identidade do tema)
-- 🗂️ File Icon Theme ("Ozurac Icons"), com **177 ícones dedicados** cobrindo **mais de 170 nomes de pastas** (fechadas e abertas) e **mais de 380 extensões e nomes de arquivo** (JS/TS, React, Next.js, Vite, Svelte, Astro, Angular, Vue, Python, Go, PHP, C/C++, C#, Rust, Dart, Kotlin, Lua, Prisma, SQL, Terraform, Docker, CI/CD, Jest, Playwright, Cypress, Storybook, ESLint, Monorepos, JSON, YAML, Markdown, PowerShell, licenças, lock-files e mais)
+1. Open the Extensions view (`Ctrl+Shift+X`)
+2. Search for `Ozurac`
+3. Click **Install**
 
+Or install directly from the web: [Ozurac on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gb-bittencourt.ozurac)
 
-## 📦 Instalação
+**Manually (via `.vsix`):**
 
-**Pela Marketplace do VS Code:**
-1. Abra a aba de Extensões (`Ctrl+Shift+X`)
-2. Busque por `Ozurac`
-3. Clique em **Install**
+1. Download the latest `.vsix` package from [Releases](https://github.com/gfialhob/Ozurac/releases)
+2. In the Extensions view, click `...` → **Install from VSIX...**
+3. Select the downloaded file
 
-Ou instale direto pelo link: [Ozurac na VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gb-bittencourt.ozurac)
+**Activating the color theme:**
+`Ctrl+Shift+P` → `Preferences: Color Theme` → **Ozurac** (or **Ozurac Soft**)
 
-**Manualmente (via `.vsix`)**:
-1. Baixe o pacote `.vsix` mais recente das [Releases](https://github.com/gfialhob/Ozurac/releases)
-2. Na aba de Extensões, clique em `...` → **Install from VSIX...**
-3. Selecione o arquivo baixado
-
-**Ativando o tema de cores:**
-`Ctrl+Shift+P` → `Preferences: Color Theme` → **Ozurac** (ou **Ozurac Soft**)
-
-**Ativando os ícones de arquivo:**
+**Activating the file icons:**
 `Ctrl+Shift+P` → `Preferences: File Icon Theme` → **Ozurac Icons**
 
+## 🤝 Contributing
 
-## 🤝 Contribuindo
+Suggestions, contrast tweaks, or bug fixes are always welcome! Feel free to open an [issue](https://github.com/gfialhob/Ozurac/issues) or submit a pull request.
 
-Sugestões, ajustes de contraste ou correções são bem-vindos! Abra uma [issue](https://github.com/gfialhob/Ozurac/issues) ou envie um pull request.
+Every PR automatically runs automated checks for JSON validation, SVG referential integrity, _Soft_ variant synchronization, and version alignment before merging.
 
-Todo PR passa automaticamente pela validação de JSON, integridade referencial dos ícones SVG, sincronia da variante *Soft* e versionamento antes de poder ser mesclado.
+## 📄 License
 
+Distributed under the **MIT** License. See `LICENSE` for more information.
 
-## 📄 Licença
-
-Distribuído sob a licença **MIT**. Consulte o arquivo `LICENSE` para mais informações.
-
-<h4 align="center">Feito para desenvolvedores que preferem foco e contraste. 🚀</h4>
+<h4 align="center">Made for developers who value focus and contrast. 🚀</h4>

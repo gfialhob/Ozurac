@@ -1,5 +1,39 @@
 # 📋 Changelog
 
+## [1.6.0]
+### ✨ Adicionados
+- **Novos Ícones de Arquivos e Ferramentas (`ozurac-icons/`):**
+  - Adicionados **27 novos ícones dedicados**: `ai` (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursorignore`, `.windsurfrules`, `copilot-instructions.md`), `biome` (`biome.json`, `biome.jsonc`), `bun` (`bun.lock`, `bun.lockb`, `bunfig.toml`), `ci` (`.gitlab-ci.yml`, `.travis.yml`, `azure-pipelines.yml`, `jenkinsfile`, `dependabot.yml`, `renovate.json`), `compose` (`docker-compose.yml`, `compose.yaml`), `contributing` (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`, `AUTHORS`), `deno` (`deno.json`, `deno.lock`), `diff` (`.diff`, `.patch`), `drizzle` (`drizzle.config.*`), `helm` (`Chart.yaml`, `Chart.lock`, `values.yaml`), `hook` (`*.hook.*`, `*.hooks.*`, `*.composable.*`), `http` (`.http`, `.rest`), `i18n` (`i18n.*`, `locale.json`, `.po`, `.pot`), `log` (`.log`, `.logs`, `npm-debug.log`, `yarn-error.log`), `makefile` (`Makefile`, `GNUmakefile`, `.mk`), `middleware` (`*.middleware.*`, `*.guard.*`, `*.interceptor.*`, `*.pipe.*`), `migration` (`*.migration.*`, `*.seed.*`, `*.seeder.*`), `mock` (`*.mock.*`, `*.fixture.*`, `*.stub.*`, `*.fake.*`), `proto` (`.proto`, `buf.yaml`, `openapi.*`, `swagger.*`), `schema` (`*.schema.*`, `*.dto.*`, `*.validator.*`, `*.zod.ts`), `secure` (`SECURITY.md`, `security.txt`, `.snyk`, `auth.config.*`, `*.auth.*`, `*.session.*`, `*.jwt.*`, `*.oauth.*`), `service` (`*.service.*`, `*.repository.*`, `*.provider.*`, `*.usecase.*`), `shader` (`.glsl`, `.hlsl`, `.wgsl`, `.shader`, `.vert`, `.frag`), `sql` (`.sql`, `.pgsql`, `.sqlite`, `.db`), `store` (`*.store.*`, `*.slice.*`, `*.reducer.*`, `*.state.*`), `uv` (`uv.lock`, `uv.toml`, `ruff.toml`) e `vitest` (`vitest.config.*`, `vitest.workspace.ts`).
+- **Novas Pastas Temáticas (`ozurac-icons/`):**
+  - Adicionados **6 novos pares de pastas temáticas** (estados fechado e aberto): `ai` (`ai`, `.ai`, `prompts`, `agents`, `.claude`, `.cursor`), `middleware` (`middleware`, `middlewares`, `interceptors`, `guards`, `pipes`), `migrations` (`migrations`, `migration`, `seeds`, `seeders`), `mocks` (`mocks`, `__mocks__`, `fixtures`, `stubs`, `fakes`), `schemas` (`schemas`, `schema`, `validators`, `validation`, `dto`) e `store` (`store`, `stores`, `state`, `states`, `redux`, `zustand`), totalizando **49 pares** e **207 nomes de diretórios**.
+- **Sugestões Inline Edit, Cobertura de Testes, Revisão Inline e Sticky Scroll (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Adicionada estilização completa para **Inline Edit / Next Edit Suggestions** (`inlineEdit.gutterIndicator.*`, `inlineEdit.original*`, `inlineEdit.modified*` e `inlineEdit.tabWillAcceptModifiedBorder`).
+  - Adicionada borda superior para abas ativas em foco e em segundo plano (`tab.activeBorderTop` e `tab.unfocusedActiveBorderTop`), além das bordas estruturais `sideBar.border` e `panel.border` (`#181818`).
+  - Adicionada estilização completa para cobertura de testes nativa (`testing.coveredBackground`, `testing.coveredBorder`, `testing.uncoveredBackground`, `testing.uncoveredBorder`, `testing.coverCountBadgeBackground`, `testing.coverCountBadgeForeground` e `testing.peekBorder`).
+  - Adicionadas cores dedicadas para comentários de revisão de código inline (`editorCommentsWidget.resolvedBorder`, `editorCommentsWidget.unresolvedBorder`, `editorCommentsWidget.rangeBackground` e `editorCommentsWidget.rangeActiveBackground`).
+  - Adicionadas chaves complementares de rolagem fixa (`editorStickyScroll.shadow`, `editorStickyScrollGutter.background` e `sideBarStickyScroll.shadow`), textos auxiliares (`descriptionForeground` e `disabledForeground`) e elementos de páginas/previews Markdown (`textBlockQuote.*`, `textCodeBlock.background`, `textPreformat.border` e `textSeparator.foreground`).
+- **Destaque Semântico de Declarações e Mutabilidade (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Expandido `semanticTokenColors` de 17 para **28 regras**, aplicando **negrito** (`bold`) a declarações de funções, métodos, classes, interfaces, structs, enums, tipos, *type parameters*, namespaces e macros (`*.declaration`), além de sublinhado semântico para variáveis mutáveis (`*.mutable`).
+  - Adicionadas regras específicas para tags e tipos de JSDoc/Docstrings, pontuação estrutural (`.`, `,`, `;`), links e identificadores de linguagem em blocos de código Markdown.
+- **Internacionalização e Documentação Bilíngue (`package.nls*.json`, `README.md` e `README.pt-br.md`):**
+  - Adicionada localização do manifesto da extensão (`package.nls.json` em inglês e `package.nls.pt-br.json` em português) e documentação bilíngue completa (`README.md` como padrão em inglês e `README.pt-br.md` em português).
+
+### 🔄 Alterações
+- Expansão da cobertura de interface de 607 para **669 chaves** auditadas nas variantes `Ozurac` e `Ozurac-Soft`.
+- Expansão do pacote **Ozurac Icons** de 177 para **216 ícones dedicados**, cobrindo **207 nomes de pastas** (fechadas e abertas), **1.149 extensões e nomes de arquivo** (682 extensões e 467 nomes exatos) e **73 IDs de linguagem**.
+- Padronização visual dos badges (`for-the-badge`), refinamento das *keywords* no `package.json` e atualização das métricas de cobertura no `README.md` e `README.pt-br.md`.
+
+### 🚀 Melhorias e Correções
+- **Ícones (`ozurac-icons/`):**
+  - Ícones redesenhados: `folder-secure`, `folder-secure-open`, `folder-controller`, `folder-open-controller`, `controller`, `monorepo` e `tsconfig`.
+- **Listas, Sticky Scroll e Realce de Sintaxe (`Ozurac.json` e `Ozurac-Soft.json`):**
+  - Ajustados `list.focusBackground` (`#00995D40`) e `list.focusOutline` (`#00995D26`), substituindo o fundo cinza neutro na barra lateral por um destaque verde harmônico com alto contraste de leitura.
+  - Ajustados `editorStickyScroll.background` (`#141414`) e `editorStickyScrollHover.background` (`#00995d26`) para melhorar a separação visual do cabeçalho fixo do editor.
+  - Corrigido o escopo de chaves YAML (`entity.name.tag.yaml`) para utilizar o mesmo ciano (`#56b6c2`) de propriedades de objetos e dicionários, consolidando a regra no `tokenColors` e evitando que arquivos `.yml` fiquem inteiros em verde.
+- **Auditoria Perceptual APCA e Calibração de Contraste (`scripts/validate.js`, `Ozurac.json` e `Ozurac-Soft.json`):**
+  - Substituído o cálculo WCAG 2.1 no `scripts/validate.js` pelo algoritmo perceptual **APCA-W3 (`|Lc|`)** com composição de canal alfa e modo `--strict`, auditando **56 pares de interface** e todas as regras de `tokenColors` e `semanticTokenColors` nas variantes `Ozurac` e `Ozurac Soft`.
+  - Calibrados `sideBar.foreground` (`#888888`), `menu.selectionForeground` (`#00a866`), `statusBarItem.remoteForeground` (`#00a866`) e `editorInlayHint.foreground` (`#737373`) para manter leitura uniforme em ambas as variantes sem alertas de contraste.
+
 ## [1.5.5]
 ### ✨ Adicionados
 - **Interface Moderna e Superfícies Flutuantes (`Ozurac.json` e `Ozurac-Soft.json`):**

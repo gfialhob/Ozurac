@@ -3,6 +3,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const HEX_REGEX = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
+const STRICT_MODE = process.argv.includes('--strict');
 
 // Chaves proibidas por causarem regressão visual ou serem inválidas
 const BANNED_COLOR_KEYS = new Set([
@@ -18,31 +19,94 @@ const INTENTIONAL_CUSTOM_KEYS = new Set([
   'extensionButton.border',
 ]);
 
-// Pares críticos de leitura: [foreground, background, baseBackgroundOpcional, contrasteMínimo]
-const CONTRAST_PAIRS = [
-  ['editor.foreground', 'editor.background', null, 7.0],
-  ['editor.foreground', 'editor.selectionBackground', 'editor.background', 4.5],
-  ['editor.foreground', 'editor.lineHighlightBackground', 'editor.background', 7.0],
-  ['editorLineNumber.activeForeground', 'editorGutter.background', null, 7.0],
-  ['editorLineNumber.foreground', 'editorGutter.background', null, 3.0],
-  ['tab.activeForeground', 'tab.activeBackground', null, 4.5],
-  ['tab.inactiveForeground', 'tab.inactiveBackground', null, 4.5],
-  ['sideBar.foreground', 'sideBar.background', null, 4.5],
-  ['list.activeSelectionForeground', 'list.activeSelectionBackground', 'sideBar.background', 4.5],
-  ['list.inactiveSelectionForeground', 'list.inactiveSelectionBackground', 'sideBar.background', 4.5],
-  ['terminal.foreground', 'terminal.background', null, 7.0],
-  ['terminal.foreground', 'terminal.selectionBackground', 'terminal.background', 4.5],
-  ['statusBar.foreground', 'statusBar.background', null, 7.0],
-  ['button.foreground', 'button.background', null, 7.0],
-  ['input.foreground', 'input.background', null, 7.0],
-  ['editorError.foreground', 'editor.background', null, 4.5],
-  ['editorWarning.foreground', 'editor.background', null, 4.5],
-  ['editorInfo.foreground', 'editor.background', null, 4.5],
+// Pares críticos de interface auditados por contraste perceptual APCA (|Lc|):
+// [foreground, background, baseBackgroundOpcional, minFailLc, minWarnLc]
+const UI_CONTRAST_PAIRS = [
+  // Tier 1 — Leitura contínua principal (|Lc| >= 60)
+  ['editor.foreground', 'editor.background', null, 60, 75],
+  ['editor.foreground', 'editor.selectionBackground', 'editor.background', 60, 65],
+  ['editor.foreground', 'editor.lineHighlightBackground', 'editor.background', 60, 75],
+  ['editorLineNumber.activeForeground', 'editorGutter.background', null, 60, 75],
+  ['list.activeSelectionForeground', 'list.activeSelectionBackground', 'sideBar.background', 60, 60],
+  ['terminal.foreground', 'terminal.background', null, 60, 75],
+  ['terminal.foreground', 'terminal.selectionBackground', 'terminal.background', 60, 60],
+  ['statusBar.foreground', 'statusBar.background', null, 60, 70],
+  ['statusBar.debuggingForeground', 'statusBar.debuggingBackground', null, 60, 75],
+  ['button.foreground', 'button.background', null, 60, 75],
+  ['input.foreground', 'input.background', null, 60, 70],
+  ['editorSuggestWidget.foreground', 'editorSuggestWidget.background', null, 60, 75],
+  ['editorSuggestWidget.foreground', 'editorSuggestWidget.selectedBackground', 'editorSuggestWidget.background', 60, 70],
+  ['editorWidget.foreground', 'editorWidget.background', null, 60, 70],
+  ['editorHoverWidget.foreground', 'editorHoverWidget.background', null, 60, 75],
+  ['menu.foreground', 'menu.background', null, 60, 70],
+  ['quickInput.foreground', 'quickInput.background', null, 60, 70],
+  ['commandCenter.activeForeground', 'commandCenter.activeBackground', null, 60, 70],
+  ['inlineChat.foreground', 'inlineChat.background', null, 60, 75],
+
+  // Tier 2 — Controles interativos, diagnósticos e acentos esmeralda
+  ['activityBar.foreground', 'activityBar.background', null, 55, 60],
+  ['activityBar.inactiveForeground', 'activityBar.background', null, 32, 36],
+  ['badge.foreground', 'badge.background', null, 60, 65],
+  ['activityBarBadge.foreground', 'activityBarBadge.background', null, 60, 70],
+  ['tab.activeForeground', 'tab.activeBackground', null, 32, 35],
+  ['tab.inactiveForeground', 'tab.inactiveBackground', null, 32, 35],
+  ['sideBar.foreground', 'sideBar.background', null, 32, 35],
+  ['list.inactiveSelectionForeground', 'list.inactiveSelectionBackground', 'sideBar.background', 35, 40],
+  ['list.focusForeground', 'list.focusBackground', 'sideBar.background', 45, 50],
+  ['list.hoverForeground', 'list.hoverBackground', 'sideBar.background', 32, 35],
+  ['menu.selectionForeground', 'menu.selectionBackground', 'menu.background', 32, 35],
+  ['menubar.selectionForeground', 'menubar.selectionBackground', 'titleBar.activeBackground', 32, 35],
+  ['quickInputList.focusForeground', 'quickInputList.focusBackground', 'quickInput.background', 32, 35],
+  ['commandCenter.foreground', 'commandCenter.background', null, 35, 40],
+  ['editorError.foreground', 'editor.background', null, 45, 50],
+  ['editorWarning.foreground', 'editor.background', null, 55, 65],
+  ['editorInfo.foreground', 'editor.background', null, 45, 50],
+  ['statusBarItem.remoteForeground', 'statusBarItem.remoteBackground', null, 32, 35],
+  ['statusBarItem.prominentForeground', 'statusBarItem.prominentBackground', null, 55, 60],
+  ['statusBarItem.errorForeground', 'statusBarItem.errorBackground', null, 45, 50],
+  ['statusBarItem.warningForeground', 'statusBarItem.warningBackground', null, 55, 65],
+  ['statusBarItem.offlineForeground', 'statusBarItem.offlineBackground', null, 32, 35],
+  ['descriptionForeground', 'editor.background', null, 40, 45],
+  ['textPreformat.foreground', 'textPreformat.background', 'editor.background', 35, 38],
+  ['textLink.foreground', 'editor.background', null, 32, 35],
+  ['textLink.activeForeground', 'editor.background', null, 55, 60],
+  ['inlineEdit.gutterIndicator.primaryForeground', 'inlineEdit.gutterIndicator.primaryBackground', 'inlineEdit.gutterIndicator.background', 60, 75],
+  ['inlineEdit.gutterIndicator.secondaryForeground', 'inlineEdit.gutterIndicator.secondaryBackground', null, 60, 65],
+  ['inlineEdit.gutterIndicator.successfulForeground', 'inlineEdit.gutterIndicator.successfulBackground', null, 60, 65],
+  ['testing.coverCountBadgeForeground', 'testing.coverCountBadgeBackground', null, 55, 60],
+  ['chat.slashCommandForeground', 'chat.slashCommandBackground', 'chat.requestBackground', 55, 60],
+
+  // Tier 3 — Elementos auxiliares e discretos
+  ['editorLineNumber.foreground', 'editorGutter.background', null, 20, 24],
+  ['editor.placeholder.foreground', 'editor.background', null, 22, 26],
+  ['editorGhostText.foreground', 'editor.background', null, 22, 26],
+  ['editorInlayHint.foreground', 'editorInlayHint.background', null, 20, 24],
+  ['editorInlayHint.typeForeground', 'editorInlayHint.background', null, 22, 25],
+  ['editorInlayHint.parameterForeground', 'editorInlayHint.background', null, 22, 25],
 ];
 
+// Escopos de sintaxe intencionalmente discretos (comentários e pontuação)
+const SUBTLE_SYNTAX_SCOPES = new Set([
+  'comment',
+  'comment.block',
+  'string.quoted.docstring',
+  'string.quoted.docstring.multi',
+  'punctuation.definition.quote.begin.markdown',
+  'punctuation.definition.tag',
+  'punctuation.separator',
+  'punctuation.accessor',
+  'punctuation.terminator',
+]);
+
 const errors = [];
+const warnings = [];
+
 function fail(msg) {
   errors.push(msg);
+}
+
+function warn(msg) {
+  warnings.push(msg);
 }
 
 // 1. Detector de chaves duplicadas por objeto JSON
@@ -87,7 +151,7 @@ function findDuplicateKeys(rawJson) {
   return duplicates;
 }
 
-// 2. Matemática de cor e contraste WCAG
+// 2. Matemática de cor, composição alfa e contraste perceptual APCA-W3
 function parseHex(hex) {
   const clean = hex.replace('#', '');
   return {
@@ -107,6 +171,11 @@ function composite(fg, bg) {
   };
 }
 
+function rgbToHex({ r, g, b }) {
+  const toHex = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
 function relativeLuminance({ r, g, b }) {
   const [rs, gs, bs] = [r, g, b].map((c) => {
     const s = c / 255;
@@ -115,13 +184,53 @@ function relativeLuminance({ r, g, b }) {
   return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
 }
 
-function contrastRatio(fgHex, bgHex, baseHex = null) {
-  let bg = parseHex(bgHex);
-  if (baseHex) bg = composite(bg, parseHex(baseHex));
-  const fg = composite(parseHex(fgHex), bg);
-  const l1 = relativeLuminance(fg);
-  const l2 = relativeLuminance(bg);
-  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+/**
+ * Calcula contraste perceptual APCA-W3 (0.0.98G-4g).
+ * Retorna |Lc| (módulo da leveza perceptual, onde texto claro sobre escuro gera valores negativos).
+ */
+function apcaContrast(fgRgb, bgRgb) {
+  const linearize = (c) => Math.pow(c / 255, 2.4);
+  let Ytxt =
+    0.2126729 * linearize(fgRgb.r) +
+    0.7151522 * linearize(fgRgb.g) +
+    0.072175 * linearize(fgRgb.b);
+  let Ybg =
+    0.2126729 * linearize(bgRgb.r) +
+    0.7151522 * linearize(bgRgb.g) +
+    0.072175 * linearize(bgRgb.b);
+
+  // Soft clamp para níveis próximos ao preto OLED
+  const blkThrs = 0.022;
+  const blkClmp = 1.414;
+  if (Ytxt < blkThrs) Ytxt += Math.pow(blkThrs - Ytxt, blkClmp);
+  if (Ybg < blkThrs) Ybg += Math.pow(blkThrs - Ybg, blkClmp);
+
+  if (Math.abs(Ybg - Ytxt) < 0.0005) return 0;
+
+  let sapc;
+  let output;
+  if (Ybg > Ytxt) {
+    sapc = (Math.pow(Ybg, 0.56) - Math.pow(Ytxt, 0.57)) * 1.14;
+    output = sapc < 0.1 ? 0 : sapc - 0.027;
+  } else {
+    sapc = (Math.pow(Ybg, 0.65) - Math.pow(Ytxt, 0.62)) * 1.14;
+    output = sapc > -0.1 ? 0 : sapc + 0.027;
+  }
+
+  return Math.abs(output * 100);
+}
+
+function measurePair(colors, fgKey, bgKey, baseKey = null) {
+  let bg = parseHex(colors[bgKey]);
+  if (baseKey && colors[baseKey]) {
+    bg = composite(bg, parseHex(colors[baseKey]));
+  }
+  const fg = composite(parseHex(colors[fgKey]), bg);
+  return {
+    lc: apcaContrast(fg, bg),
+    effectiveFg: rgbToHex(fg),
+    effectiveBg: rgbToHex(bg),
+  };
 }
 
 // 3. Validação individual de cada arquivo de tema
@@ -156,36 +265,80 @@ function validateThemeFile(relPath) {
     }
   }
 
-  // Checa se as chaves customizadas intencionais não foram removidas acidentalmente
   for (const requiredKey of INTENTIONAL_CUSTOM_KEYS) {
     if (!(requiredKey in colors)) {
       fail(`[${relPath}] Chave estrutural obrigatória ausente: "${requiredKey}"`);
     }
   }
 
-  // Valida hexadecimais dentro de tokenColors
+  // Valida hexadecimais e contraste APCA em tokenColors
+  const editorBg = colors['editor.background'] ? parseHex(colors['editor.background']) : null;
+
   for (const rule of data.tokenColors || []) {
     const { foreground, background } = rule.settings || {};
     if (foreground && !HEX_REGEX.test(foreground)) {
       fail(`[${relPath}] Hex inválido em tokenColors (${rule.name}): ${foreground}`);
+      continue;
     }
     if (background && !HEX_REGEX.test(background)) {
       fail(`[${relPath}] Hex inválido em tokenColors (${rule.name}): ${background}`);
+      continue;
+    }
+
+    if (foreground && editorBg) {
+      const ruleBg = background ? composite(parseHex(background), editorBg) : editorBg;
+      const ruleFg = composite(parseHex(foreground), ruleBg);
+      const lc = apcaContrast(ruleFg, ruleBg);
+      const scopes = Array.isArray(rule.scope) ? rule.scope : rule.scope ? [rule.scope] : [];
+      const isSubtle = scopes.some((s) => SUBTLE_SYNTAX_SCOPES.has(s));
+      const minLc = isSubtle ? 24 : 40;
+
+      if (lc < minLc) {
+        fail(
+          `[${relPath}] Contraste APCA insuficiente em tokenColors "${rule.name}" (${foreground} sobre ${rgbToHex(ruleBg)}): |Lc| = ${lc.toFixed(1)} (mínimo ${minLc})`
+        );
+      }
     }
   }
 
-  // Auditoria de contraste WCAG
-  for (const [fgKey, bgKey, baseKey, minRatio] of CONTRAST_PAIRS) {
+  // Valida hexadecimais e contraste APCA em semanticTokenColors
+  for (const [token, spec] of Object.entries(data.semanticTokenColors || {})) {
+    const fgHex = typeof spec === 'string' ? spec : spec?.foreground;
+    if (!fgHex) continue;
+    if (!HEX_REGEX.test(fgHex)) {
+      fail(`[${relPath}] Hex inválido em semanticTokenColors (${token}): ${fgHex}`);
+      continue;
+    }
+    if (editorBg) {
+      const fg = composite(parseHex(fgHex), editorBg);
+      const lc = apcaContrast(fg, editorBg);
+      if (lc < 40) {
+        fail(
+          `[${relPath}] Contraste APCA insuficiente em semanticTokenColors "${token}" (${fgHex} sobre ${colors['editor.background']}): |Lc| = ${lc.toFixed(1)} (mínimo 40)`
+        );
+      }
+    }
+  }
+
+  // Auditoria de contraste APCA na interface (UI)
+  let auditedPairs = 0;
+  for (const [fgKey, bgKey, baseKey, minFailLc, minWarnLc] of UI_CONTRAST_PAIRS) {
     if (!colors[fgKey] || !colors[bgKey]) continue;
-    const ratio = contrastRatio(colors[fgKey], colors[bgKey], baseKey ? colors[baseKey] : null);
-    if (ratio < minRatio) {
+    auditedPairs++;
+    const { lc, effectiveFg, effectiveBg } = measurePair(colors, fgKey, bgKey, baseKey);
+
+    if (lc < minFailLc) {
       fail(
-        `[${relPath}] Contraste insuficiente: ${fgKey} (${colors[fgKey]}) sobre ${bgKey} (${colors[bgKey]}) = ${ratio.toFixed(2)}:1 (mínimo ${minRatio}:1)`
+        `[${relPath}] Contraste APCA insuficiente: ${fgKey} (${effectiveFg}) sobre ${bgKey} (${effectiveBg}) -> |Lc| = ${lc.toFixed(1)} (mínimo ${minFailLc})`
+      );
+    } else if (lc < minWarnLc) {
+      warn(
+        `[${relPath}] Contraste APCA limítrofe: ${fgKey} (${effectiveFg}) sobre ${bgKey} (${effectiveBg}) -> |Lc| = ${lc.toFixed(1)} (recomendado >= ${minWarnLc})`
       );
     }
   }
 
-  return data;
+  return { data, auditedPairs };
 }
 
 // 4. Execução principal e paridade entre variantes
@@ -197,9 +350,14 @@ if (themeEntries.length === 0) {
 }
 
 const loadedThemes = new Map();
+let totalUiPairs = 0;
+
 for (const entry of themeEntries) {
-  const parsed = validateThemeFile(entry.path);
-  if (parsed) loadedThemes.set(entry.path, parsed);
+  const result = validateThemeFile(entry.path);
+  if (result) {
+    loadedThemes.set(entry.path, result.data);
+    totalUiPairs = Math.max(totalUiPairs, result.auditedPairs);
+  }
 }
 
 // Verifica sincronia estrutural entre Ozurac.json e Ozurac-Soft.json
@@ -219,7 +377,10 @@ if (baseTheme && softTheme) {
     );
   }
 
-  if (relativeLuminance(parseHex(softTheme.colors['editor.background'])) <= relativeLuminance(parseHex(baseTheme.colors['editor.background']))) {
+  if (
+    relativeLuminance(parseHex(softTheme.colors['editor.background'])) <=
+    relativeLuminance(parseHex(baseTheme.colors['editor.background']))
+  ) {
     fail('[Sincronia] Ozurac-Soft.json não está mais claro que Ozurac.json em editor.background.');
   }
 }
@@ -237,6 +398,15 @@ if (fs.existsSync(changelogPath)) {
   }
 }
 
+// Exibe avisos de calibração (não bloqueiam o build, exceto com --strict)
+if (warnings.length > 0) {
+  console.warn(`\n⚠️  ${warnings.length} aviso(s) de calibração APCA:\n`);
+  for (const item of warnings) console.warn(`  • ${item}`);
+  if (STRICT_MODE) {
+    fail(`Modo --strict ativo: ${warnings.length} aviso(s) tratados como erro.`);
+  }
+}
+
 // Resultado final
 if (errors.length > 0) {
   console.error(`\n❌ Validação falhou com ${errors.length} erro(s):\n`);
@@ -245,4 +415,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`✅ Validação aprovada (${loadedThemes.size} tema(s), ${Object.keys(baseTheme?.colors || {}).length} chaves auditadas).`);
+console.log(
+  `✅ Validação aprovada (${loadedThemes.size} tema(s), ${Object.keys(baseTheme?.colors || {}).length} chaves de UI, ${totalUiPairs} pares APCA + sintaxe auditados).`
+);

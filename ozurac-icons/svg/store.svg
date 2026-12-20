@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+    <path d="M7 41H41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#BE57DD"/>
+    <path d="M7 41.476L24 7.00002" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#BE57DD"/>
+    <path d="M41 41L24 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#BE57DD"/>
+    <path d="M41 48C44.866 48 48 44.866 48 41C48 37.134 44.866 34 41 34C37.134 34 34 37.134 34 41C34 44.866 37.134 48 41 48Z" fill="#C678DD"/>
+    <path d="M41 46C43.7614 46 46 43.7614 46 41C46 38.2386 43.7614 36 41 36C38.2386 36 36 38.2386 36 41C36 43.7614 38.2386 46 41 46Z" fill="white" fill-opacity="0.2"/>
+    <path d="M7 48C10.866 48 14 44.866 14 41C14 37.134 10.866 34 7 34C3.13401 34 0 37.134 0 41C0 44.866 3.13401 48 7 48Z" fill="#C678DD"/>
+    <path d="M7 46C9.76142 46 12 43.7614 12 41C12 38.2386 9.76142 36 7 36C4.23858 36 2 38.2386 2 41C2 43.7614 4.23858 46 7 46Z" fill="white" fill-opacity="0.2"/>
+    <path d="M24 14C27.866 14 31 10.866 31 7.00003C31 3.13404 27.866 3.05176e-05 24 3.05176e-05C20.134 3.05176e-05 17 3.13404 17 7.00003C17 10.866 20.134 14 24 14Z" fill="#C678DD"/>
+    <path d="M24 12C26.7614 12 29 9.76145 29 7.00003C29 4.23861 26.7614 2.00003 24 2.00003C21.2386 2.00003 19 4.23861 19 7.00003C19 9.76145 21.2386 12 24 12Z" fill="white" fill-opacity="0.2"/>
+</svg>
